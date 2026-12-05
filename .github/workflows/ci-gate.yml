@@ -24,3 +24,14 @@ jobs:
       - run: sudo apt-get update -q
       - run: sudo apt-get install -y --no-install-recommends nginx-light
       - run: python3 -W error::ResourceWarning tests/test_gateway.py -v
+
+  gate:
+    needs: [gateway]
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
+    with:
+      profile: docs
